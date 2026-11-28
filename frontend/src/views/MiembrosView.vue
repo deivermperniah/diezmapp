@@ -15,7 +15,7 @@ import {
 } from '@/services/miembros.service'
 
 const miembros = ref([])
-const loading = ref(false)
+const loading = ref(true)
 const dialogVisible = ref(false)
 const selectedMember = ref(null)
 const saving = ref(false)
