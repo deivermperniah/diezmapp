@@ -812,8 +812,12 @@ Vite inyecta aqui el JavaScript generado.
 Tiene el elemento donde Vue monta la app:
 
 ```html
-<div id="app"></div>
+<div id="app">...</div>
 ```
+
+Dentro de `#app` hay una pantalla de carga en HTML y CSS puro (sidebar, menu y barra superior) que imita el layout real. Se ve desde el primer pintado, sin esperar al JavaScript, y un script pequeño marca la opcion activa del menu y muestra la iglesia activa guardada en `localStorage`. Cuando Vue monta la app, reemplaza ese contenido.
+
+Tambien define `lang="es"` y el `theme-color` del navegador.
 
 ### `frontend/vite.config.js`
 
@@ -824,7 +828,7 @@ Hace:
 - Activa plugin de Vue.
 - Activa Vue DevTools solo en desarrollo.
 - Configura alias `@` hacia `frontend/src`.
-- Configura separacion de chunks para build.
+- Configura separacion de chunks para build: Vue y Vue Router van en un chunk propio (`vue-vendor`).
 
 Gracias al alias puedes importar asi:
 
@@ -881,8 +885,10 @@ Hace:
 3. Instala PrimeVue.
 4. Configura el tema Aura.
 5. Configura idioma espanol para calendarios.
-6. Registra componentes globales como `PButton`, `PDialog`, `PSelect`.
-7. Monta la app en `#app`.
+6. Instala los servicios de Toast y ConfirmDialog.
+7. Monta la app en `#app` cuando el router esta listo (`router.isReady()`).
+
+Los componentes de PrimeVue no se registran globalmente: cada archivo importa los que usa, con prefijo `P` (por ejemplo `import PButton from 'primevue/button'`).
 
 ### `frontend/src/App.vue`
 
@@ -911,13 +917,13 @@ Rutas:
 /iglesias       Redirecciona a configuracion
 ```
 
-Las vistas se cargan con imports dinamicos:
+Las vistas se importan de forma directa:
 
 ```js
-const DashboardView = () => import('@/views/DashboardView.vue')
+import DashboardView from '@/views/DashboardView.vue'
 ```
 
-Eso ayuda a que el build se divida en partes y no cargue todo al inicio.
+Asi todas las pantallas llegan en la carga inicial y cambiar de seccion no espera otra descarga.
 
 ## Frontend: comunicacion con backend
 
@@ -928,13 +934,13 @@ Cliente HTTP central.
 Define la URL base de la API:
 
 ```js
-const API_BASE_URL = import.meta.env.PROD ? '/_/backend/api' : 'http://localhost:3000/api'
+const API_BASE_URL = import.meta.env.PROD ? '/api' : 'http://localhost:3000/api'
 ```
 
 Significa:
 
 - En local usa `http://localhost:3000/api`.
-- En Vercel usa `/_/backend/api`.
+- En Vercel usa `/api`, que `vercel.json` redirige al servicio del backend.
 
 Expone:
 
@@ -1401,18 +1407,6 @@ Funciones:
 
 - `formatMoney`: muestra numeros con 2 decimales.
 - `parseAmount`: convierte texto o numero a numero usable.
-
-### `frontend/src/utils/loading.js`
-
-Utilidad para skeletons.
-
-Funcion:
-
-```js
-withMinimumDelay(task, delay = 600)
-```
-
-Hace que una carga dure al menos 600 ms. Esto evita parpadeos visuales cuando una peticion responde demasiado rapido.
 
 ### `frontend/src/utils/sobrePayload.js`
 

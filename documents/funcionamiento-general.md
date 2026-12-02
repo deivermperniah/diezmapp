@@ -298,15 +298,17 @@ El frontend apunta automaticamente al backend segun el entorno:
 
 ```text
 Desarrollo: http://localhost:3000/api
-Vercel: /_/backend/api
+Vercel: /api
 ```
 
 ## Despliegue en Vercel
 
 El proyecto usa `vercel.json` con dos servicios:
 
-- `frontend`: Vite, publicado en `/`.
-- `backend`: Express, publicado en `/_/backend`.
+- `frontend`: Vite. Toda ruta que no sea un archivo responde con `index.html` (fallback de SPA) y los archivos de `/assets/` se cachean un año.
+- `backend`: Express.
+
+Las peticiones a `/api/*` se redirigen al servicio `backend`; el resto va al `frontend`.
 
 Variables recomendadas para produccion:
 

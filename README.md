@@ -8,9 +8,10 @@ Aplicación web para administrar sobres de diezmos, ofrendas, transferencias y r
 
 - **Registrar sobres** de diezmo, pacto de amor y ofrendas por iglesia y fecha.
 - **Validar montos**: el backend rechaza el guardado si el total no coincide con las transferencias.
-- **Convertir bolívares a dólares** con la tasa oficial configurada.
+- **Convertir bolívares a dólares** con la tasa oficial del BCV, consultada en el momento.
+- **Gestionar miembros** de la iglesia activa.
 - **Exportar reportes** en Excel, PDF y CSV.
-- **Configurar** iglesias, miembros, monedas y tasa de cambio.
+- **Configurar** iglesias y ver la tasa del dólar vigente.
 
 ## Stack
 
@@ -31,9 +32,13 @@ backend/
 frontend/
 ├── src/
 │   ├── views/       # Dashboard, Miembros, Sobres, Reportes, Configuración
-│   ├── components/  # Componentes y diálogos reutilizables
+│   ├── layouts/     # AppLayout (sidebar + barra superior)
+│   ├── components/  # Componentes y diálogos reutilizables (ui/ para primitivos)
 │   ├── services/    # Llamadas al backend
+│   ├── api/         # Cliente HTTP (http.js)
+│   ├── composables/ # Cálculo de montos del formulario de sobres
 │   ├── router/      # Vue Router
+│   ├── styles/      # Tema y estilos base
 │   └── utils/       # Exportadores y utilidades de dinero/fechas
 database/            # Esquema SQL
 documents/           # Documentación del proyecto
@@ -77,4 +82,4 @@ PostgreSQL debe estar instalado y corriendo.
 ## Rutas principales
 
 - Frontend: `/`, `/miembros`, `/sobres`, `/reportes`, `/configuracion`.
-- Backend: `/api/health`, `/api/iglesias`, `/api/miembros`, `/api/sobres`, `/api/reportes`, `/api/configuracion/tasa-dolar`.
+- Backend: `/api/health`, `/api/iglesias`, `/api/miembros`, `/api/sobres`, `/api/monedas`, `/api/reportes`, `/api/configuracion/tasa-dolar`.

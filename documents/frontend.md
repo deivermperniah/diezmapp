@@ -37,8 +37,11 @@ Configura:
 - Servicios globales de PrimeVue:
   - Toast.
   - ConfirmDialog.
-- Componentes globales PrimeVue usados en el proyecto.
 - Locale en espanol para calendarios y mensajes de PrimeVue.
+
+Los componentes de PrimeVue no se registran globalmente: cada componente o vista los importa donde los usa, con prefijo `P` (por ejemplo `import PButton from 'primevue/button'`).
+
+La app se monta cuando el router esta listo (`router.isReady()`), para que la primera pantalla aparezca completa.
 
 Ejemplos de textos configurados:
 
@@ -152,12 +155,12 @@ src/api/http.js
 Base URL:
 
 ```js
-const API_BASE_URL = import.meta.env.PROD ? '/_/backend/api' : 'http://localhost:3000/api'
+const API_BASE_URL = import.meta.env.PROD ? '/api' : 'http://localhost:3000/api'
 ```
 
 En desarrollo apunta a `http://localhost:3000/api`.
 
-En Vercel apunta al backend desplegado como servicio en `/_/backend/api`.
+En Vercel apunta a `/api`, que `vercel.json` redirige al servicio del backend.
 
 El helper `api` expone:
 
@@ -537,16 +540,6 @@ formatDateTimeEs(value)
 ```
 
 Se usa para evitar errores por zona horaria y mostrar fechas en formato legible.
-
-### `loading.js`
-
-Funcion:
-
-```js
-withMinimumDelay(task, delay = 600)
-```
-
-Permite que los skeletons se vean al menos durante 600 ms cuando corresponde.
 
 ## Estilos
 
