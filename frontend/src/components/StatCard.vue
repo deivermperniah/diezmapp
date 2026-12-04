@@ -18,7 +18,7 @@ defineProps({
         <span>{{ label }}</span>
         <i :class="icon" />
       </div>
-      <PSkeleton v-if="loading" width="60%" height="2rem" />
+      <PSkeleton v-if="loading" width="60%" height="42px" />
       <strong v-else>{{ value }}</strong>
       <small v-if="detail">{{ detail }}</small>
     </template>
