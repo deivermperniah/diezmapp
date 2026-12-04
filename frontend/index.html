@@ -162,88 +162,202 @@
       }
 
       .boot-content {
-          display: grid;
-          gap: 22px;
-          padding: 28px 30px 40px;
+        display: grid;
+        gap: 22px;
+        padding: 28px 30px 40px;
+      }
+
+      .boot-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .boot-card,
+      .boot-table {
+        border: 1px solid #dde3ed;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+      }
+
+      .boot-card {
+        display: grid;
+        align-content: space-between;
+        box-sizing: border-box;
+        gap: 14px;
+        height: 126px;
+        padding: 18px;
+      }
+
+      .boot-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        height: 36px;
+      }
+
+      .boot-card-head span {
+        color: #69758a;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .boot-card-head .boot-icon {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 8px;
+        font-size: 16px;
+        line-height: 16px;
+      }
+
+      .boot-icon.blue {
+        background: #e8eeff;
+        color: #275efe;
+      }
+
+      .boot-icon.gray {
+        background: #eef2f7;
+        color: #475569;
+      }
+
+      .boot-icon.green {
+        background: #e6f6ef;
+        color: #16835f;
+      }
+
+      .boot-section-title {
+        margin: 0;
+        color: #172033;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .boot-bar {
+        display: block;
+        height: 16px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 37%, #e2e8f0 63%);
+        background-size: 400% 100%;
+        animation: boot-shimmer 1.4s ease infinite;
+      }
+
+      .boot-table {
+        overflow: hidden;
+      }
+
+      .boot-table-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-bottom: 1px solid #dde3ed;
+      }
+
+      .boot-search {
+        position: relative;
+        width: 260px;
+        height: 42px;
+        box-sizing: border-box;
+        padding: 8px 12px 8px 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        color: #94a3b8;
+        line-height: 24px;
+      }
+
+      .boot-search i {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        transform: translateY(-50%);
+        color: #69758a;
+      }
+
+      .boot-refresh {
+        display: grid;
+        width: 40px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        color: #64748b;
+      }
+
+      .boot-table-head,
+      .boot-table-row {
+        display: grid;
+        grid-template-columns: repeat(4, 240px) 1fr;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 0 8px;
+      }
+
+      .boot-table-head {
+        height: 31px;
+        border-bottom: 1px solid #dde3ed;
+        background: #f1f4f8;
+        color: #69758a;
+        font-size: 12px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .boot-table-row {
+        height: 45px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .boot-table-row:nth-child(even) {
+        background: #f8fafc;
+      }
+
+      .boot-table-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        box-sizing: border-box;
+        height: 56px;
+        padding: 8px 16px;
+        color: #64748b;
+      }
+
+      .boot-page {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 50%;
+      }
+
+      .boot-page.current {
+        background: #ecfdf5;
+        color: #047857;
+      }
+
+      @keyframes boot-shimmer {
+        0% {
+          background-position: 100% 50%;
         }
 
-        .boot-cards,
-        .boot-card,
-        .boot-table {
-          border: 1px solid #dde3ed;
-          border-radius: 8px;
-          background: #fff;
-          box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+        100% {
+          background-position: 0 50%;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .boot-content {
+          padding: 20px 18px 32px;
         }
 
         .boot-cards {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 16px;
-          border: 0;
-          background: none;
-          box-shadow: none;
+          grid-template-columns: 1fr;
         }
-
-        .boot-card {
-          display: grid;
-          align-content: space-between;
-          box-sizing: border-box;
-          gap: 14px;
-          height: 130px;
-          padding: 18px;
-        }
-
-        .boot-bar {
-          display: block;
-          height: 14px;
-          border-radius: 6px;
-          background: linear-gradient(90deg, #eef1f6 25%, #e2e7ef 37%, #eef1f6 63%);
-          background-size: 400% 100%;
-          animation: boot-shimmer 1.4s ease infinite;
-        }
-
-        .boot-table {
-          overflow: hidden;
-        }
-
-        .boot-table-toolbar,
-        .boot-table-row {
-          display: flex;
-          align-items: center;
-          gap: 18px;
-          padding: 0 14px;
-        }
-
-        .boot-table-toolbar {
-          height: 60px;
-          border-bottom: 1px solid #dde3ed;
-        }
-
-        .boot-table-row {
-          height: 44px;
-          border-top: 1px solid #f1f4f9;
-        }
-
-        @keyframes boot-shimmer {
-          0% {
-            background-position: 100% 50%;
-          }
-
-          100% {
-            background-position: 0 50%;
-          }
-        }
-
-        @media (max-width: 860px) {
-          .boot-content {
-            padding: 20px 18px 32px;
-          }
-
-          .boot-cards {
-            grid-template-columns: 1fr;
-          }
-        }
+      }
     </style>
   </head>
   <body>
@@ -271,18 +385,20 @@
         </header>
         <div class="boot-content">
           <div class="boot-cards">
-            <div class="boot-card"><span class="boot-bar" style="width: 40%"></span><span class="boot-bar" style="width: 55%; height: 28px"></span></div>
-            <div class="boot-card"><span class="boot-bar" style="width: 40%"></span><span class="boot-bar" style="width: 55%; height: 28px"></span></div>
-            <div class="boot-card"><span class="boot-bar" style="width: 40%"></span><span class="boot-bar" style="width: 55%; height: 28px"></span></div>
+            <div class="boot-card"><div class="boot-card-head"><span>Miembros</span><i class="boot-icon blue pi pi-users"></i></div><span class="boot-bar" style="width: 60%; height: 32px"></span></div>
+            <div class="boot-card"><div class="boot-card-head"><span>Sobres</span><i class="boot-icon gray pi pi-inbox"></i></div><span class="boot-bar" style="width: 60%; height: 32px"></span></div>
+            <div class="boot-card"><div class="boot-card-head"><span>Total general</span><i class="boot-icon green pi pi-dollar"></i></div><span class="boot-bar" style="width: 60%; height: 32px"></span></div>
           </div>
-          <span class="boot-bar" style="width: 240px; height: 18px; margin: 4.5px 0"></span>
+          <h2 class="boot-section-title">Últimos sobres registrados</h2>
           <div class="boot-table">
-            <div class="boot-table-toolbar"><span class="boot-bar" style="width: 260px; height: 36px"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span></div>
+            <div class="boot-table-toolbar"><span class="boot-search"><i class="pi pi-search"></i>Buscar</span><span class="boot-refresh"><i class="pi pi-spinner pi-spin"></i></span></div>
+            <div class="boot-table-head"><span>Sobre</span><span>Fecha</span><span>Miembro</span><span>Total</span><span></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-footer"><span class="boot-page"><i class="pi pi-angle-double-left"></i></span><span class="boot-page"><i class="pi pi-angle-left"></i></span><span class="boot-page current">1</span><span class="boot-page"><i class="pi pi-angle-right"></i></span><span class="boot-page"><i class="pi pi-angle-double-right"></i></span><span>1-5 de 5</span></div>
           </div>
         </div>
       </div>
