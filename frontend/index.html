@@ -291,10 +291,14 @@
       .boot-table-head,
       .boot-table-row {
         display: grid;
-        grid-template-columns: repeat(4, 240px) 1fr;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) 76px;
         align-items: center;
         box-sizing: border-box;
-        padding: 0 8px;
+      }
+
+      .boot-table-head > span,
+      .boot-table-row > span {
+        margin: 0 8px;
       }
 
       .boot-table-head {
@@ -303,7 +307,7 @@
         background: #f1f4f8;
         color: #69758a;
         font-size: 12px;
-        font-weight: 900;
+        font-weight: 600;
         text-transform: uppercase;
       }
 
