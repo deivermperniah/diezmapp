@@ -413,7 +413,7 @@
           if (path === '/iglesias') path = '/configuracion'
           var item = document.querySelector('.boot-nav [data-path="' + path + '"]')
           if (item) item.classList.add('active')
-          document.querySelector('.boot-topbar h1').textContent = item ? item.textContent : 'DIEZMAPP'
+          document.querySelector('.boot-topbar h1').textContent = item ? item.textContent : 'Página no encontrada'
           var church = document.querySelector('.boot-church')
           if (path !== '/') document.querySelector('.boot-content').remove()
           if (path === '/configuracion') church.remove()

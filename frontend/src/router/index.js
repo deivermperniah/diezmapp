@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import ConfiguracionView from '@/views/ConfiguracionView.vue'
 import DashboardView from '@/views/DashboardView.vue'
 import MiembrosView from '@/views/MiembrosView.vue'
+import NotFoundView from '@/views/NotFoundView.vue'
 import ReportesView from '@/views/ReportesView.vue'
 import SobresView from '@/views/SobresView.vue'
 
@@ -25,6 +26,7 @@ const router = createRouter({
           meta: { title: 'Configuración', keepAlive: true },
         },
         { path: 'iglesias', redirect: '/configuracion' },
+        { path: ':pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { title: 'Página no encontrada' } },
       ],
     },
   ],
