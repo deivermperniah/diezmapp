@@ -246,13 +246,16 @@
       }
 
       .boot-table {
+        min-width: 0;
         overflow: hidden;
         border-bottom-width: 2px;
       }
 
       .boot-table-toolbar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
+        gap: 8px;
         justify-content: space-between;
         padding: 12px 14px;
         border-bottom: 1px solid #dde3ed;
@@ -280,6 +283,7 @@
 
       .boot-refresh {
         display: grid;
+        box-sizing: border-box;
         width: 40px;
         height: 42px;
         place-items: center;
@@ -291,7 +295,8 @@
       .boot-table-head,
       .boot-table-row {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) 76px;
+        grid-template-columns: var(--cols, repeat(4, minmax(0, 1fr)) 76px);
+        min-width: 720px;
         align-items: center;
         box-sizing: border-box;
       }
@@ -344,6 +349,305 @@
         color: #047857;
       }
 
+      .boot-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .boot-btn {
+        display: inline-flex;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 42px;
+        padding: 8px 12px;
+        border: 1px solid #10b981;
+        border-radius: 6px;
+        background: #10b981;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+      }
+
+      .boot-btn i {
+        font-size: 16px;
+      }
+
+      .boot-table-head svg {
+        margin-left: 8px;
+        color: #64748b;
+        vertical-align: -3.7px;
+      }
+
+      .boot-table-empty {
+        box-sizing: border-box;
+        min-width: 720px;
+        height: 103.5px;
+        padding: 40px 28px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #69758a;
+        font-weight: 650;
+        line-height: 22.5px;
+        text-align: center;
+      }
+
+      .boot-filters {
+        display: grid;
+        grid-template-columns: 220px 220px auto;
+        align-items: end;
+        gap: 16px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #dde3ed;
+      }
+
+      .boot-select,
+      .boot-date {
+        display: flex;
+        box-sizing: border-box;
+        height: 42px;
+        color: #334155;
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .boot-select {
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding-left: 12px;
+      }
+
+      .boot-select svg {
+        width: 16px;
+        height: 16px;
+        margin-right: 12px;
+        color: #94a3b8;
+      }
+
+      .boot-date span {
+        box-sizing: border-box;
+        width: 180px;
+        padding: 8px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px 0 0 6px;
+      }
+
+      .boot-date i {
+        display: grid;
+        box-sizing: border-box;
+        width: 40px;
+        place-items: center;
+        border: 1px solid #cbd5e1;
+        border-left: 0;
+        border-radius: 0 6px 6px 0;
+        background: #f1f5f9;
+        color: #475569;
+      }
+
+      .boot-date svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .boot-filters .boot-actions {
+        justify-content: flex-end;
+      }
+
+      .boot-page.disabled {
+        opacity: 0.6;
+      }
+
+      .boot-export {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        border: 1px solid #dde3ed;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+      }
+
+      .boot-export .boot-btn.excel {
+        border-color: transparent;
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .boot-export .boot-btn.pdf {
+        border-color: transparent;
+        background: #fee2e2;
+        color: #991b1b;
+      }
+
+      .boot-export .boot-btn.csv {
+        border-color: transparent;
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+
+      .boot-rate {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 124px 20px 20px;
+        border: 1px solid #dde3ed;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+      }
+
+      .boot-rate-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #fff3d6;
+        color: #b45309;
+      }
+
+      .boot-rate-value {
+        display: grid;
+        min-width: 0;
+      }
+
+      .boot-rate-meta {
+        display: grid;
+        min-width: 0;
+        gap: 8px;
+        padding-left: 18px;
+        border-left: 1px solid #dde3ed;
+      }
+
+      .boot-rate-detail {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 9px;
+      }
+
+      .boot-rate-detail i {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      .boot-rate-detail strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #475569;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .boot-rate-actions {
+        position: absolute;
+        top: 50%;
+        right: 18px;
+        display: flex;
+        gap: 8px;
+        transform: translateY(-50%);
+      }
+
+      .boot-rate-actions .boot-refresh {
+        width: 42px;
+      }
+
+      .boot-rate-actions .bank {
+        border-color: rgba(39, 94, 254, 0.24);
+        color: #275efe;
+      }
+
+      .boot-not-found {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .boot-not-found strong {
+        color: #275efe;
+        font-size: 64px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .boot-not-found h2 {
+        margin: 0;
+        color: #172033;
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      .boot-not-found p {
+        margin: 0 0 12px;
+        color: #69758a;
+      }
+
+      @media (max-width: 980px) {
+        .boot-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .boot-filters {
+          grid-template-columns: 1fr;
+        }
+
+        .boot-filters .boot-actions > span,
+        .boot-export .boot-actions > span,
+        .boot-export > .boot-refresh {
+          width: 100%;
+        }
+
+        .boot-date span {
+          flex: 1;
+        }
+
+        .boot-export {
+          flex-direction: column-reverse;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .boot-export .boot-actions {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .boot-rate {
+          flex-wrap: wrap;
+          padding: 20px 20px 78px;
+        }
+
+        .boot-rate-actions {
+          top: auto;
+          right: 20px;
+          bottom: 20px;
+          transform: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .boot-search {
+          width: 281px;
+          max-width: 100%;
+        }
+      }
+
       @keyframes boot-shimmer {
         0% {
           background-position: 100% 50%;
@@ -357,10 +661,6 @@
       @media (max-width: 860px) {
         .boot-content {
           padding: 20px 18px 32px;
-        }
-
-        .boot-cards {
-          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -388,7 +688,7 @@
             <span>Iglesia&nbsp;<strong></strong></span>
           </div>
         </header>
-        <div class="boot-content">
+        <div class="boot-content" data-path="/">
           <div class="boot-cards">
             <div class="boot-card"><div class="boot-card-head"><span>Miembros</span><i class="boot-icon blue pi pi-users"></i></div><span class="boot-bar" style="width: 60%; height: 42px"></span></div>
             <div class="boot-card"><div class="boot-card-head"><span>Sobres</span><i class="boot-icon gray pi pi-inbox"></i></div><span class="boot-bar" style="width: 60%; height: 42px"></span></div>
@@ -399,11 +699,60 @@
             <div class="boot-table-toolbar"><span class="boot-search"><i class="pi pi-search"></i>Buscar</span><span class="boot-refresh"><i class="pi pi-spinner pi-spin"></i></span></div>
             <div class="boot-table-head"><span>Sobre</span><span>Fecha</span><span>Miembro</span><span>Total</span><span></span></div>
             <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
-            <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-footer"><span class="boot-page"><i class="pi pi-angle-double-left"></i></span><span class="boot-page"><i class="pi pi-angle-left"></i></span><span class="boot-page current">1</span><span class="boot-page"><i class="pi pi-angle-right"></i></span><span class="boot-page"><i class="pi pi-angle-double-right"></i></span><span>1-5 de 5</span></div>
+          </div>
+        </div>
+        <div class="boot-content" data-path="/miembros">
+          <div class="boot-table" style="--cols: 190px 190px minmax(0, 1fr) 76px">
+            <div class="boot-table-toolbar"><span class="boot-search"><i class="pi pi-search"></i>Buscar</span><span class="boot-actions"><span class="boot-refresh"><i class="pi pi-spinner pi-spin"></i></span><span class="boot-btn"><i class="pi pi-plus"></i>Nuevo miembro</span></span></div>
+            <div class="boot-table-head"><span>Nombre</span><span>Apellido</span><span>Email</span><span></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 82px"></span><span class="boot-bar" style="width: 82px"></span><span class="boot-bar" style="width: 150px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
+            <div class="boot-table-footer"><span class="boot-page"><i class="pi pi-angle-double-left"></i></span><span class="boot-page"><i class="pi pi-angle-left"></i></span><span class="boot-page current">1</span><span class="boot-page"><i class="pi pi-angle-right"></i></span><span class="boot-page"><i class="pi pi-angle-double-right"></i></span><span>1-5 de 5</span></div>
+          </div>
+        </div>
+        <div class="boot-content" data-path="/sobres">
+          <div class="boot-table">
+            <div class="boot-table-toolbar"><span class="boot-search"><i class="pi pi-search"></i>Buscar</span><span class="boot-actions"><span class="boot-refresh"><i class="pi pi-spinner pi-spin"></i></span><span class="boot-btn"><i class="pi pi-plus"></i>Nuevo sobre</span></span></div>
+            <div class="boot-table-head"><span>Sobre</span><span>Fecha</span><span>Miembro</span><span>Total</span><span></span></div>
             <div class="boot-table-row"><span class="boot-bar" style="width: 38px"></span><span class="boot-bar" style="width: 86px"></span><span class="boot-bar" style="width: 130px"></span><span class="boot-bar" style="width: 74px"></span><span class="boot-bar" style="width: 32px; height: 32px; justify-self: end"></span></div>
             <div class="boot-table-footer"><span class="boot-page"><i class="pi pi-angle-double-left"></i></span><span class="boot-page"><i class="pi pi-angle-left"></i></span><span class="boot-page current">1</span><span class="boot-page"><i class="pi pi-angle-right"></i></span><span class="boot-page"><i class="pi pi-angle-double-right"></i></span><span>1-5 de 5</span></div>
+          </div>
+        </div>
+        <div class="boot-content" data-path="/reportes">
+          <div class="boot-table" style="--cols: repeat(4, minmax(0, 1fr))">
+            <div class="boot-filters"><span class="boot-select">Mensual<svg viewBox="0 0 14 14" fill="none"><path d="M7.01744 10.398C6.91269 10.3985 6.8089 10.378 6.71215 10.3379C6.61541 10.2977 6.52766 10.2386 6.45405 10.1641L1.13907 4.84913C1.03306 4.69404 0.985221 4.5065 1.00399 4.31958C1.02276 4.13266 1.10693 3.95838 1.24166 3.82747C1.37639 3.69655 1.55301 3.61742 1.74039 3.60402C1.92777 3.59062 2.11386 3.64382 2.26584 3.75424L7.01744 8.47394L11.769 3.75424C11.9189 3.65709 12.097 3.61306 12.2748 3.62921C12.4527 3.64535 12.6199 3.72073 12.7498 3.84328C12.8797 3.96582 12.9647 4.12842 12.9912 4.30502C13.0177 4.48162 12.9841 4.662 12.8958 4.81724L7.58083 10.1322C7.50996 10.2125 7.42344 10.2775 7.32656 10.3232C7.22968 10.3689 7.12449 10.3944 7.01744 10.398Z" fill="currentColor"></path></svg></span><span class="boot-date"><span class="boot-month"></span><i><svg viewBox="0 0 14 14" fill="none"><path d="M10.7838 1.51351H9.83783V0.567568C9.83783 0.417039 9.77804 0.272676 9.6716 0.166237C9.56516 0.0597971 9.42079 0 9.27027 0C9.11974 0 8.97538 0.0597971 8.86894 0.166237C8.7625 0.272676 8.7027 0.417039 8.7027 0.567568V1.51351H5.29729V0.567568C5.29729 0.417039 5.2375 0.272676 5.13106 0.166237C5.02462 0.0597971 4.88025 0 4.72973 0C4.5792 0 4.43484 0.0597971 4.3284 0.166237C4.22196 0.272676 4.16216 0.417039 4.16216 0.567568V1.51351H3.21621C2.66428 1.51351 2.13494 1.73277 1.74467 2.12305C1.35439 2.51333 1.13513 3.04266 1.13513 3.59459V11.9189C1.13513 12.4709 1.35439 13.0002 1.74467 13.3905C2.13494 13.7807 2.66428 14 3.21621 14H10.7838C11.3357 14 11.865 13.7807 12.2553 13.3905C12.6456 13.0002 12.8649 12.4709 12.8649 11.9189V3.59459C12.8649 3.04266 12.6456 2.51333 12.2553 2.12305C11.865 1.73277 11.3357 1.51351 10.7838 1.51351ZM3.21621 2.64865H4.16216V3.59459C4.16216 3.74512 4.22196 3.88949 4.3284 3.99593C4.43484 4.10237 4.5792 4.16216 4.72973 4.16216C4.88025 4.16216 5.02462 4.10237 5.13106 3.99593C5.2375 3.88949 5.29729 3.74512 5.29729 3.59459V2.64865H8.7027V3.59459C8.7027 3.74512 8.7625 3.88949 8.86894 3.99593C8.97538 4.10237 9.11974 4.16216 9.27027 4.16216C9.42079 4.16216 9.56516 4.10237 9.6716 3.99593C9.77804 3.88949 9.83783 3.74512 9.83783 3.59459V2.64865H10.7838C11.0347 2.64865 11.2753 2.74831 11.4527 2.92571C11.6301 3.10311 11.7297 3.34371 11.7297 3.59459V5.67568H2.27027V3.59459C2.27027 3.34371 2.36993 3.10311 2.54733 2.92571C2.72473 2.74831 2.96533 2.64865 3.21621 2.64865ZM10.7838 12.8649H3.21621C2.96533 12.8649 2.72473 12.7652 2.54733 12.5878C2.36993 12.4104 2.27027 12.1698 2.27027 11.9189V6.81081H11.7297V11.9189C11.7297 12.1698 11.6301 12.4104 11.4527 12.5878C11.2753 12.7652 11.0347 12.8649 10.7838 12.8649Z" fill="currentColor"></path></svg></i></span><span class="boot-actions"><span class="boot-refresh"><i class="pi pi-eraser"></i></span><span class="boot-btn"><i class="pi pi-search"></i>Consultar</span></span></div>
+            <div class="boot-table-head"><span>Sobre<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.64515 3.61291C5.47353 3.61291 5.30192 3.54968 5.16644 3.4142L3.38708 1.63484L1.60773 3.4142C1.34579 3.67613 0.912244 3.67613 0.650309 3.4142C0.388374 3.15226 0.388374 2.71871 0.650309 2.45678L2.90837 0.198712C3.17031 -0.0632236 3.60386 -0.0632236 3.86579 0.198712L6.12386 2.45678C6.38579 2.71871 6.38579 3.15226 6.12386 3.4142C5.98837 3.54968 5.81676 3.61291 5.64515 3.61291Z" fill="currentColor"></path><path d="M3.38714 14C3.01681 14 2.70972 13.6929 2.70972 13.3226V0.677419C2.70972 0.307097 3.01681 0 3.38714 0C3.75746 0 4.06456 0.307097 4.06456 0.677419V13.3226C4.06456 13.6929 3.75746 14 3.38714 14Z" fill="currentColor"></path><path d="M10.6129 14C10.4413 14 10.2697 13.9368 10.1342 13.8013L7.87611 11.5432C7.61418 11.2813 7.61418 10.8477 7.87611 10.5858C8.13805 10.3239 8.5716 10.3239 8.83353 10.5858L10.6129 12.3652L12.3922 10.5858C12.6542 10.3239 13.0877 10.3239 13.3497 10.5858C13.6116 10.8477 13.6116 11.2813 13.3497 11.5432L11.0916 13.8013C10.9561 13.9368 10.7845 14 10.6129 14Z" fill="currentColor"></path><path d="M10.6129 14C10.2426 14 9.93552 13.6929 9.93552 13.3226V0.677419C9.93552 0.307097 10.2426 0 10.6129 0C10.9833 0 11.2904 0.307097 11.2904 0.677419V13.3226C11.2904 13.6929 10.9832 14 10.6129 14Z" fill="currentColor"></path></svg></span><span>Fecha<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.64515 3.61291C5.47353 3.61291 5.30192 3.54968 5.16644 3.4142L3.38708 1.63484L1.60773 3.4142C1.34579 3.67613 0.912244 3.67613 0.650309 3.4142C0.388374 3.15226 0.388374 2.71871 0.650309 2.45678L2.90837 0.198712C3.17031 -0.0632236 3.60386 -0.0632236 3.86579 0.198712L6.12386 2.45678C6.38579 2.71871 6.38579 3.15226 6.12386 3.4142C5.98837 3.54968 5.81676 3.61291 5.64515 3.61291Z" fill="currentColor"></path><path d="M3.38714 14C3.01681 14 2.70972 13.6929 2.70972 13.3226V0.677419C2.70972 0.307097 3.01681 0 3.38714 0C3.75746 0 4.06456 0.307097 4.06456 0.677419V13.3226C4.06456 13.6929 3.75746 14 3.38714 14Z" fill="currentColor"></path><path d="M10.6129 14C10.4413 14 10.2697 13.9368 10.1342 13.8013L7.87611 11.5432C7.61418 11.2813 7.61418 10.8477 7.87611 10.5858C8.13805 10.3239 8.5716 10.3239 8.83353 10.5858L10.6129 12.3652L12.3922 10.5858C12.6542 10.3239 13.0877 10.3239 13.3497 10.5858C13.6116 10.8477 13.6116 11.2813 13.3497 11.5432L11.0916 13.8013C10.9561 13.9368 10.7845 14 10.6129 14Z" fill="currentColor"></path><path d="M10.6129 14C10.2426 14 9.93552 13.6929 9.93552 13.3226V0.677419C9.93552 0.307097 10.2426 0 10.6129 0C10.9833 0 11.2904 0.307097 11.2904 0.677419V13.3226C11.2904 13.6929 10.9832 14 10.6129 14Z" fill="currentColor"></path></svg></span><span>Miembro<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.64515 3.61291C5.47353 3.61291 5.30192 3.54968 5.16644 3.4142L3.38708 1.63484L1.60773 3.4142C1.34579 3.67613 0.912244 3.67613 0.650309 3.4142C0.388374 3.15226 0.388374 2.71871 0.650309 2.45678L2.90837 0.198712C3.17031 -0.0632236 3.60386 -0.0632236 3.86579 0.198712L6.12386 2.45678C6.38579 2.71871 6.38579 3.15226 6.12386 3.4142C5.98837 3.54968 5.81676 3.61291 5.64515 3.61291Z" fill="currentColor"></path><path d="M3.38714 14C3.01681 14 2.70972 13.6929 2.70972 13.3226V0.677419C2.70972 0.307097 3.01681 0 3.38714 0C3.75746 0 4.06456 0.307097 4.06456 0.677419V13.3226C4.06456 13.6929 3.75746 14 3.38714 14Z" fill="currentColor"></path><path d="M10.6129 14C10.4413 14 10.2697 13.9368 10.1342 13.8013L7.87611 11.5432C7.61418 11.2813 7.61418 10.8477 7.87611 10.5858C8.13805 10.3239 8.5716 10.3239 8.83353 10.5858L10.6129 12.3652L12.3922 10.5858C12.6542 10.3239 13.0877 10.3239 13.3497 10.5858C13.6116 10.8477 13.6116 11.2813 13.3497 11.5432L11.0916 13.8013C10.9561 13.9368 10.7845 14 10.6129 14Z" fill="currentColor"></path><path d="M10.6129 14C10.2426 14 9.93552 13.6929 9.93552 13.3226V0.677419C9.93552 0.307097 10.2426 0 10.6129 0C10.9833 0 11.2904 0.307097 11.2904 0.677419V13.3226C11.2904 13.6929 10.9832 14 10.6129 14Z" fill="currentColor"></path></svg></span><span>Total<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.64515 3.61291C5.47353 3.61291 5.30192 3.54968 5.16644 3.4142L3.38708 1.63484L1.60773 3.4142C1.34579 3.67613 0.912244 3.67613 0.650309 3.4142C0.388374 3.15226 0.388374 2.71871 0.650309 2.45678L2.90837 0.198712C3.17031 -0.0632236 3.60386 -0.0632236 3.86579 0.198712L6.12386 2.45678C6.38579 2.71871 6.38579 3.15226 6.12386 3.4142C5.98837 3.54968 5.81676 3.61291 5.64515 3.61291Z" fill="currentColor"></path><path d="M3.38714 14C3.01681 14 2.70972 13.6929 2.70972 13.3226V0.677419C2.70972 0.307097 3.01681 0 3.38714 0C3.75746 0 4.06456 0.307097 4.06456 0.677419V13.3226C4.06456 13.6929 3.75746 14 3.38714 14Z" fill="currentColor"></path><path d="M10.6129 14C10.4413 14 10.2697 13.9368 10.1342 13.8013L7.87611 11.5432C7.61418 11.2813 7.61418 10.8477 7.87611 10.5858C8.13805 10.3239 8.5716 10.3239 8.83353 10.5858L10.6129 12.3652L12.3922 10.5858C12.6542 10.3239 13.0877 10.3239 13.3497 10.5858C13.6116 10.8477 13.6116 11.2813 13.3497 11.5432L11.0916 13.8013C10.9561 13.9368 10.7845 14 10.6129 14Z" fill="currentColor"></path><path d="M10.6129 14C10.2426 14 9.93552 13.6929 9.93552 13.3226V0.677419C9.93552 0.307097 10.2426 0 10.6129 0C10.9833 0 11.2904 0.307097 11.2904 0.677419V13.3226C11.2904 13.6929 10.9832 14 10.6129 14Z" fill="currentColor"></path></svg></span></div>
+            <div class="boot-table-empty">Consulta y Exporta.</div>
+            <div class="boot-table-footer"><span class="boot-page disabled"><i class="pi pi-angle-double-left"></i></span><span class="boot-page disabled"><i class="pi pi-angle-left"></i></span><span></span><span class="boot-page disabled"><i class="pi pi-angle-right"></i></span><span class="boot-page disabled"><i class="pi pi-angle-double-right"></i></span><span>0-0 de 0</span></div>
+          </div>
+          <h2 class="boot-section-title">Exportar</h2>
+          <div class="boot-export"><span class="boot-actions"><span class="boot-btn excel"><i class="pi pi-file-excel"></i>Excel</span><span class="boot-btn pdf"><i class="pi pi-file-pdf"></i>PDF</span><span class="boot-btn csv"><i class="pi pi-file"></i>CSV</span></span><span class="boot-refresh"><i class="pi pi-info"></i></span></div>
+        </div>
+        <div class="boot-content" data-path="/configuracion">
+          <h2 class="boot-section-title">Dólar</h2>
+          <div class="boot-rate">
+            <span class="boot-rate-icon"><i class="pi pi-dollar"></i></span>
+            <span class="boot-rate-value"><span class="boot-bar" style="width: 170px; height: 32px"></span></span>
+            <div class="boot-rate-meta">
+              <div class="boot-rate-detail"><i class="boot-icon blue pi pi-building"></i><strong>Banco Central de Venezuela</strong></div>
+              <div class="boot-rate-detail"><i class="boot-icon green pi pi-calendar"></i><span class="boot-bar" style="width: 220px"></span></div>
+            </div>
+            <div class="boot-rate-actions"><span class="boot-refresh"><i class="pi pi-spinner pi-spin"></i></span><span class="boot-refresh bank"><i class="pi pi-building-columns"></i></span></div>
+          </div>
+          <h2 class="boot-section-title">Iglesias</h2>
+          <div class="boot-table" style="--cols: minmax(0, 1fr) minmax(0, 1fr) 160px">
+            <div class="boot-table-toolbar"><span class="boot-search"><i class="pi pi-search"></i>Buscar</span><span class="boot-actions"><span class="boot-refresh"><i class="pi pi-spinner pi-spin"></i></span><span class="boot-btn"><i class="pi pi-plus"></i>Nueva iglesia</span></span></div>
+            <div class="boot-table-head"><span>Iglesia</span><span>Ciudad</span><span></span></div>
+            <div class="boot-table-row"><span class="boot-bar" style="width: 140px"></span><span class="boot-bar" style="width: 96px"></span><span class="boot-actions" style="justify-self: end"><span class="boot-bar" style="width: 92px; height: 32px"></span><span class="boot-bar" style="width: 32px; height: 32px"></span></span></div>
+            <div class="boot-table-footer"><span class="boot-page"><i class="pi pi-angle-double-left"></i></span><span class="boot-page"><i class="pi pi-angle-left"></i></span><span class="boot-page current">1</span><span class="boot-page"><i class="pi pi-angle-right"></i></span><span class="boot-page"><i class="pi pi-angle-double-right"></i></span><span>1-5 de 5</span></div>
+          </div>
+        </div>
+        <div class="boot-content" data-path="404">
+          <div class="boot-not-found">
+            <strong>404</strong>
+            <h2>Página no encontrada</h2>
+            <p>La página que buscas no existe o fue movida.</p>
+            <span class="boot-btn"><i class="pi pi-home"></i>Ir al dashboard</span>
           </div>
         </div>
       </div>
@@ -415,7 +764,14 @@
           if (item) item.classList.add('active')
           document.querySelector('.boot-topbar h1').textContent = item ? item.textContent : 'Página no encontrada'
           var church = document.querySelector('.boot-church')
-          if (path !== '/') document.querySelector('.boot-content').remove()
+          document.querySelectorAll('.boot-content').forEach(function (content) {
+            if (content.getAttribute('data-path') !== (item ? path : '404')) content.remove()
+          })
+          document.querySelectorAll('.boot-table-row').forEach(function (row) {
+            for (var i = 0; i < 4; i++) row.parentNode.insertBefore(row.cloneNode(true), row)
+          })
+          var month = document.querySelector('.boot-month')
+          if (month) month.textContent = ('0' + (new Date().getMonth() + 1)).slice(-2) + '/' + new Date().getFullYear()
           if (path === '/configuracion') church.remove()
           else church.querySelector('strong').textContent = localStorage.getItem('diezmapp.nombreIglesiaActiva') || 'Sin seleccionar'
         })()
