@@ -48,6 +48,8 @@ No agregar autenticación, multiusuario ni tests salvo que se pida explícitamen
 
 - Probar el flujo con el backend y la base de datos corriendo (ver README).
 - No tocar datos de producción.
+- Después de cada cambio, revisar el `README.md` y actualizarlo si ya no coincide con el código (funciones, estructura, comandos o variables de entorno).
+- Si se ejecuta el build para probar, borrar después la carpeta generada (`frontend/dist/`).
 
 ## Development
 
