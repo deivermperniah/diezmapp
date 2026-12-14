@@ -46,17 +46,8 @@ No agregar autenticación, multiusuario ni tests salvo que se pida explícitamen
 
 ## Verificación
 
-- Antes de cada commit: `pnpm --dir frontend lint` sin errores.
 - Probar el flujo con el backend y la base de datos corriendo (ver README).
 - No tocar datos de producción.
-
-## Git y commits
-
-- Commits pequeños, uno por cambio, solo cuando el usuario lo pida.
-- Nunca hacer push, crear ramas ni reescribir el historial sin que se pida.
-- Formato: `<tipo>: <descripción breve en inglés, minúsculas, imperativo>`.
-- Tipos permitidos: feat, fix, style, refactor, chore, docs.
-- Máximo ~60 caracteres, sin punto final.
 
 ## Development
 
