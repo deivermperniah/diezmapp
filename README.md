@@ -31,7 +31,7 @@ backend/
 │   └── services/    # Salud y conversión de moneda
 frontend/
 ├── src/
-│   ├── views/       # Dashboard, Miembros, Sobres, Reportes, Configuración
+│   ├── views/       # Dashboard, Miembros, Sobres, Reportes, Configuración, 404
 │   ├── layouts/     # AppLayout (sidebar + barra superior)
 │   ├── components/  # Componentes y diálogos reutilizables (ui/ para primitivos)
 │   ├── services/    # Llamadas al backend
@@ -81,5 +81,5 @@ PostgreSQL debe estar instalado y corriendo.
 
 ## Rutas principales
 
-- Frontend: `/`, `/miembros`, `/sobres`, `/reportes`, `/configuracion`.
+- Frontend: `/`, `/miembros`, `/sobres`, `/reportes`, `/configuracion`. Cualquier otra ruta muestra la página 404.
 - Backend: `/api/health`, `/api/iglesias`, `/api/miembros`, `/api/sobres`, `/api/monedas`, `/api/reportes`, `/api/configuracion/tasa-dolar`.
